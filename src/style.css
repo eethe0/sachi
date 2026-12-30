@@ -1,0 +1,112 @@
+:root {
+    color-scheme: light dark;
+    --bg: light-dark(#ebebeb, #121212);
+    --text: light-dark(#1c1c1c, #f0f0f0);
+    --muted: light-dark(#666, #999);
+    font: 1.0625rem/1.35 'Gabarito Variable', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body, h2, p, ul { margin: 0; padding: 0; border: 0; }
+main { max-width: 62rem; margin: 0 auto; padding: 1rem 1rem 6rem; }
+
+button, input { font: inherit; color: inherit; border: 0; }
+button { cursor: pointer; background: none; touch-action: manipulation; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* Room for the last cards to scroll to the top while edited, above the keyboard. */
+@media (pointer: coarse) { main:has(.editing) { padding-bottom: 100vh; } }
+
+/* Cards */
+ul { list-style: none; }
+.cards { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+/* One fixed height for all: content must fit, in both states. Dragging relies on it too. */
+.card { display: flex; flex-direction: column; height: 18rem; padding: 1.1rem 1.25rem 1.25rem; border-radius: 1.75rem; scroll-margin: 1rem; background: var(--card); color: var(--ink); cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.card.editing { cursor: auto; }
+.card.dragging { position: relative; z-index: 1; cursor: grabbing; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .35); }
+h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+h2 button { width: 100%; padding: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.graph { position: relative; }
+.spans { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.spans button { border-radius: .5rem; }
+.chart { display: flex; align-items: flex-end; gap: 3px; height: 4rem; margin-top: 1rem; }
+.chart div { flex: 1; height: max(8px, var(--height)); border-radius: 3px; background: var(--ink); transition: height .35s; }
+.chart .zero { height: 3px; opacity: .3; }
+.chart:has(:nth-child(40)) { gap: 2px; }
+.axis { display: flex; justify-content: space-between; margin: .35rem 0 1rem; font-size: .875rem; }
+
+.card footer { display: flex; justify-content: space-between; align-items: flex-end; gap: .75rem; margin-top: auto; }
+.average { display: flex; align-items: baseline; gap: .3rem; padding: 0; white-space: nowrap; }
+.number { font-size: 4rem; font-weight: 800; line-height: .8; letter-spacing: -.04em; }
+.number.long { font-size: 2.5rem; }
+@media (max-width: 359px) { .number { font-size: 2.75rem; } .number.long { font-size: 2rem; } }
+.controls { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
+.undo { padding: .75rem .5rem; text-decoration: underline; text-underline-offset: .2em; }
+
+.round { width: 3.5rem; height: 3.5rem; flex: none; border-radius: 50%; font-size: 1.6rem; font-weight: 700; line-height: 1; background: var(--ink); color: var(--card); transition: transform .15s; }
+.round:active { transform: scale(.9); }
+.tick[aria-pressed=false] { background: none; color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
+
+/* Editing a card */
+.editor { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.name { width: 100%; min-width: 0; padding: 0 0 .2rem; font-size: 1.5rem; font-weight: 700; line-height: 1.15; background: none; border-radius: 0; border-bottom: 3px solid var(--ink); outline: 0; }
+.name::placeholder { color: inherit; opacity: .5; }
+.swatches { display: grid; grid-template-columns: repeat(8, 1.85rem); justify-content: space-between; gap: .4rem 0; }
+.swatches button { height: 1.85rem; padding: 0; border-radius: 50%; background: var(--card); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); }
+.swatches [aria-pressed=true] { box-shadow: inset 0 0 0 4px var(--ink); }
+.daily { display: flex; align-items: center; gap: .5rem; width: fit-content; cursor: pointer; }
+.daily input { appearance: none; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; margin: 0; border: 2px solid var(--ink); border-radius: .4rem; background: none; color: var(--card); cursor: pointer; }
+.daily input:checked { background: var(--ink); }
+.daily input:checked::before { content: '✓'; font-size: 1rem; font-weight: 700; line-height: 1; }
+.options { display: flex; justify-content: space-between; align-items: center; gap: .5rem; white-space: nowrap; }
+.target { display: flex; align-items: center; gap: .2rem; }
+.chip { min-width: 2.1rem; height: 2.1rem; padding: 0 .45rem; border-radius: 99rem; background: color-mix(in srgb, var(--ink) 12%, transparent); }
+.target input { width: 2.2rem; height: 2.1rem; padding: 0; text-align: center; font-weight: 700; background: none; border-bottom: 2px solid var(--ink); border-radius: 0; outline: 0; appearance: textfield; }
+.target input::-webkit-inner-spin-button { display: none; }
+@media (max-width: 359px) { .options { font-size: .8125rem; gap: .25rem; } .target { gap: .1rem; } .target input { width: 1.8rem; } .chip { min-width: 1.8rem; padding: 0 .35rem; } }
+.editor footer { margin: 0; align-items: center; }
+.editor footer button { height: 2.75rem; padding: 0 1.1rem; border-radius: 99rem; font-weight: 600; }
+.done { background: var(--ink); color: var(--card); }
+
+.hold { --red: #c4281c; position: relative; overflow: hidden; isolation: isolate; background: #fff; color: var(--red); box-shadow: inset 0 0 0 2px var(--red); touch-action: none; user-select: none; -webkit-user-select: none; }
+.hold::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #ffb3aa; transform: scaleX(0); transform-origin: left; transition: transform .15s; }
+.hold.holding::before { transform: none; transition: transform var(--hold) linear; }
+
+/* The "new" card */
+.add { display: grid; align-self: start; height: 5rem; }
+.add button { border: 3px dashed color-mix(in srgb, var(--muted) 45%, transparent); border-radius: 1.75rem; color: var(--muted); font-size: 2.25rem; }
+.add button:hover { border-color: var(--muted); }
+
+/* Table */
+.table { max-width: 34rem; margin: 0 auto; }
+.table ul { display: grid; gap: .3rem; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(6, 1.65rem) 2.75rem; gap: .2rem; align-items: center; }
+.head { margin-bottom: .4rem; color: var(--muted); font-size: .875rem; text-align: center; }
+.head span:last-child { color: var(--text); font-weight: 700; }
+.row-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; padding-right: .4rem; line-height: 1.15; overflow-wrap: anywhere; }
+.cell { display: grid; place-items: center; height: 2.75rem; padding: 0; border-radius: .5rem; background: color-mix(in srgb, var(--card) 16%, var(--bg)); font-size: .875rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow: hidden; }
+.cell.done { background: var(--card); color: var(--ink); }
+.cell.before { background: none; }
+.cell.today { font-size: 1.1rem; border-radius: .75rem; transition: transform .15s; }
+.cell.today:not(.done) { color: color-mix(in srgb, var(--text) 45%, transparent); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--card) 65%, var(--text)); }
+.cell.today:active { transform: scale(.9); }
+.empty { padding: 4rem 1rem; text-align: center; color: var(--muted); }
+
+/* Very narrow screens: two days fewer, to leave room for the names. */
+@media (max-width: 359px) {
+    .row { grid-template-columns: minmax(0, 1fr) repeat(4, 1.65rem) 2.75rem; }
+    .row > :is(:nth-child(2), :nth-child(3)) { display: none; }
+}
+
+/* Tabs */
+.tabs { position: fixed; z-index: 10; bottom: 1rem; left: 50%; translate: -50% 0; display: flex; gap: .25rem; padding: .3rem; border-radius: 99rem; background: light-dark(#fff, #2a2a2a); box-shadow: 0 .25rem 1.25rem rgb(0 0 0 / .3); }
+.tabs button { min-width: 5.5rem; padding: .6rem 1rem; border-radius: 99rem; color: var(--muted); font-weight: 600; }
+.tabs [aria-selected=true] { background: var(--text); color: var(--bg); }
+main:has(.editing) .tabs { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .chart div, .round { transition: none; } }
