@@ -1,5 +1,5 @@
-const VERSION = '24bbac9c46';
-const FILES = ["./","assets/index-0YEdm9SB.js","assets/gabarito-extra-wght-normal-CnmPR7Oh.woff2","assets/gabarito-latin-ext-wght-normal-M0s4hi9V.woff2","assets/gabarito-latin-wght-normal-CvFBG7FT.woff2","assets/index-DGKkIiPt.css","apple-touch-icon.png","icon-192.png","icon-512.png","icon-maskable.png","manifest.webmanifest"];
+const VERSION = '9698509304';
+const FILES = ["./","assets/index-0YEdm9SB.js","assets/gabarito-extra-wght-normal-CnmPR7Oh.woff2","assets/gabarito-latin-ext-wght-normal-M0s4hi9V.woff2","assets/gabarito-latin-wght-normal-CvFBG7FT.woff2","assets/index-DGKkIiPt.css","apple-touch-icon.png","icon-192.png","icon-512.png","icon-maskable.png","icon.svg","manifest.webmanifest"];
 // The service worker: keeps the whole app on the device, so it opens without a
 // connection. The build (vite.config.js) fills in VERSION and FILES.
 const CACHE = `sachi-${VERSION}`;
